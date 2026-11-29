@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             this.tabControlMain = new System.Windows.Forms.TabControl();
             this.tabPageLinearAlgebra = new System.Windows.Forms.TabPage();
             this.label3 = new System.Windows.Forms.Label();
@@ -75,7 +76,29 @@
             this.buttonVectorMultiply = new System.Windows.Forms.Button();
             this.textBoxResult = new System.Windows.Forms.TextBox();
             this.buttonVectorClear = new System.Windows.Forms.Button();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.tabPageDescriptiveStatistics = new System.Windows.Forms.TabPage();
+            this.groupBoxDataSource = new System.Windows.Forms.GroupBox();
+            this.labelColumn = new System.Windows.Forms.Label();
+            this.comboBoxColumn = new System.Windows.Forms.ComboBox();
+            this.labelGroup = new System.Windows.Forms.Label();
+            this.comboBoxGroup = new System.Windows.Forms.ComboBox();
+            this.labelSampleSize = new System.Windows.Forms.Label();
+            this.numericSampleSize = new System.Windows.Forms.NumericUpDown();
+            this.buttonLoadData = new System.Windows.Forms.Button();
+            this.buttonTakeRandomSample = new System.Windows.Forms.Button();
+            this.groupBoxHistogram = new System.Windows.Forms.GroupBox();
+            this.chartHistogram = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.radioButtonHistogramPopulation = new System.Windows.Forms.RadioButton();
+            this.radioButtonHistogramSample = new System.Windows.Forms.RadioButton();
+            this.groupBoxStatisticsTable = new System.Windows.Forms.GroupBox();
+            this.dataGridViewStatistics = new System.Windows.Forms.DataGridView();
+            this.colGroup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStatistic = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPopulation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSample = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.labelStatisticsOutput = new System.Windows.Forms.Label();
+            this.buttonStatisticsClear = new System.Windows.Forms.Button();
+            this.textBoxStatisticsOutput = new System.Windows.Forms.TextBox();
             this.tabControlMain.SuspendLayout();
             this.tabPageLinearAlgebra.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -92,12 +115,19 @@
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBoxElementWise.SuspendLayout();
+            this.tabPageDescriptiveStatistics.SuspendLayout();
+            this.groupBoxDataSource.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericSampleSize)).BeginInit();
+            this.groupBoxHistogram.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartHistogram)).BeginInit();
+            this.groupBoxStatisticsTable.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStatistics)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControlMain
             // 
             this.tabControlMain.Controls.Add(this.tabPageLinearAlgebra);
-            this.tabControlMain.Controls.Add(this.tabPage2);
+            this.tabControlMain.Controls.Add(this.tabPageDescriptiveStatistics);
             this.tabControlMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControlMain.Location = new System.Drawing.Point(0, 0);
             this.tabControlMain.Name = "tabControlMain";
@@ -691,15 +721,288 @@
             this.buttonVectorClear.UseVisualStyleBackColor = false;
             this.buttonVectorClear.Click += new System.EventHandler(this.buttonVectorClear_Click);
             // 
-            // tabPage2
+            // tabPageDescriptiveStatistics
             // 
-            this.tabPage2.Location = new System.Drawing.Point(4, 25);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1203, 769);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "tabPage2";
-            this.tabPage2.UseVisualStyleBackColor = true;
+            this.tabPageDescriptiveStatistics.Controls.Add(this.groupBoxDataSource);
+            this.tabPageDescriptiveStatistics.Controls.Add(this.groupBoxHistogram);
+            this.tabPageDescriptiveStatistics.Controls.Add(this.groupBoxStatisticsTable);
+            this.tabPageDescriptiveStatistics.Controls.Add(this.labelStatisticsOutput);
+            this.tabPageDescriptiveStatistics.Controls.Add(this.buttonStatisticsClear);
+            this.tabPageDescriptiveStatistics.Controls.Add(this.textBoxStatisticsOutput);
+            this.tabPageDescriptiveStatistics.Location = new System.Drawing.Point(4, 25);
+            this.tabPageDescriptiveStatistics.Name = "tabPageDescriptiveStatistics";
+            this.tabPageDescriptiveStatistics.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageDescriptiveStatistics.Size = new System.Drawing.Size(1039, 782);
+            this.tabPageDescriptiveStatistics.TabIndex = 1;
+            this.tabPageDescriptiveStatistics.Text = "Descriptive Statistics";
+            this.tabPageDescriptiveStatistics.UseVisualStyleBackColor = true;
+            // 
+            // groupBoxDataSource
+            // 
+            this.groupBoxDataSource.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.groupBoxDataSource.Controls.Add(this.labelColumn);
+            this.groupBoxDataSource.Controls.Add(this.comboBoxColumn);
+            this.groupBoxDataSource.Controls.Add(this.labelGroup);
+            this.groupBoxDataSource.Controls.Add(this.comboBoxGroup);
+            this.groupBoxDataSource.Controls.Add(this.labelSampleSize);
+            this.groupBoxDataSource.Controls.Add(this.numericSampleSize);
+            this.groupBoxDataSource.Controls.Add(this.buttonLoadData);
+            this.groupBoxDataSource.Controls.Add(this.buttonTakeRandomSample);
+            this.groupBoxDataSource.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBoxDataSource.Location = new System.Drawing.Point(8, 8);
+            this.groupBoxDataSource.Name = "groupBoxDataSource";
+            this.groupBoxDataSource.Size = new System.Drawing.Size(380, 215);
+            this.groupBoxDataSource.TabIndex = 0;
+            this.groupBoxDataSource.TabStop = false;
+            this.groupBoxDataSource.Text = "Data Source";
+            // 
+            // labelColumn
+            // 
+            this.labelColumn.AutoSize = true;
+            this.labelColumn.Location = new System.Drawing.Point(12, 32);
+            this.labelColumn.Name = "labelColumn";
+            this.labelColumn.Size = new System.Drawing.Size(76, 22);
+            this.labelColumn.TabIndex = 0;
+            this.labelColumn.Text = "Column:";
+            // 
+            // comboBoxColumn
+            // 
+            this.comboBoxColumn.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxColumn.FormattingEnabled = true;
+            this.comboBoxColumn.Items.AddRange(new object[] {
+            "math score",
+            "reading score",
+            "writing score"});
+            this.comboBoxColumn.Location = new System.Drawing.Point(127, 29);
+            this.comboBoxColumn.Name = "comboBoxColumn";
+            this.comboBoxColumn.Size = new System.Drawing.Size(247, 30);
+            this.comboBoxColumn.TabIndex = 1;
+            // 
+            // labelGroup
+            // 
+            this.labelGroup.AutoSize = true;
+            this.labelGroup.Location = new System.Drawing.Point(12, 68);
+            this.labelGroup.Name = "labelGroup";
+            this.labelGroup.Size = new System.Drawing.Size(65, 22);
+            this.labelGroup.TabIndex = 2;
+            this.labelGroup.Text = "Group:";
+            // 
+            // comboBoxGroup
+            // 
+            this.comboBoxGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxGroup.FormattingEnabled = true;
+            this.comboBoxGroup.Items.AddRange(new object[] {
+            "All students",
+            "female",
+            "male",
+            "standard lunch",
+            "free/reduced lunch",
+            "test preparation completed",
+            "test preparation none"});
+            this.comboBoxGroup.Location = new System.Drawing.Point(127, 68);
+            this.comboBoxGroup.Name = "comboBoxGroup";
+            this.comboBoxGroup.Size = new System.Drawing.Size(247, 30);
+            this.comboBoxGroup.TabIndex = 3;
+            // 
+            // labelSampleSize
+            // 
+            this.labelSampleSize.AutoSize = true;
+            this.labelSampleSize.Location = new System.Drawing.Point(12, 108);
+            this.labelSampleSize.Name = "labelSampleSize";
+            this.labelSampleSize.Size = new System.Drawing.Size(111, 22);
+            this.labelSampleSize.TabIndex = 4;
+            this.labelSampleSize.Text = "Sample size:";
+            // 
+            // numericSampleSize
+            // 
+            this.numericSampleSize.Location = new System.Drawing.Point(284, 108);
+            this.numericSampleSize.Maximum = new decimal(new int[] {
+            500,
+            0,
+            0,
+            0});
+            this.numericSampleSize.Minimum = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.numericSampleSize.Name = "numericSampleSize";
+            this.numericSampleSize.Size = new System.Drawing.Size(90, 28);
+            this.numericSampleSize.TabIndex = 5;
+            this.numericSampleSize.Value = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            // 
+            // buttonLoadData
+            // 
+            this.buttonLoadData.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonLoadData.Location = new System.Drawing.Point(6, 169);
+            this.buttonLoadData.Name = "buttonLoadData";
+            this.buttonLoadData.Size = new System.Drawing.Size(120, 40);
+            this.buttonLoadData.TabIndex = 6;
+            this.buttonLoadData.Text = "Load Data";
+            this.buttonLoadData.UseVisualStyleBackColor = true;
+            // 
+            // buttonTakeRandomSample
+            // 
+            this.buttonTakeRandomSample.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonTakeRandomSample.Location = new System.Drawing.Point(137, 169);
+            this.buttonTakeRandomSample.Name = "buttonTakeRandomSample";
+            this.buttonTakeRandomSample.Size = new System.Drawing.Size(237, 40);
+            this.buttonTakeRandomSample.TabIndex = 7;
+            this.buttonTakeRandomSample.Text = "Take Random Sample";
+            this.buttonTakeRandomSample.UseVisualStyleBackColor = true;
+            // 
+            // groupBoxHistogram
+            // 
+            this.groupBoxHistogram.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.groupBoxHistogram.Controls.Add(this.chartHistogram);
+            this.groupBoxHistogram.Controls.Add(this.radioButtonHistogramPopulation);
+            this.groupBoxHistogram.Controls.Add(this.radioButtonHistogramSample);
+            this.groupBoxHistogram.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBoxHistogram.Location = new System.Drawing.Point(400, 8);
+            this.groupBoxHistogram.Name = "groupBoxHistogram";
+            this.groupBoxHistogram.Size = new System.Drawing.Size(631, 215);
+            this.groupBoxHistogram.TabIndex = 1;
+            this.groupBoxHistogram.TabStop = false;
+            this.groupBoxHistogram.Text = "Histogram";
+            // 
+            // chartHistogram
+            // 
+            chartArea3.Name = "ChartArea1";
+            this.chartHistogram.ChartAreas.Add(chartArea3);
+            this.chartHistogram.Location = new System.Drawing.Point(8, 27);
+            this.chartHistogram.Name = "chartHistogram";
+            this.chartHistogram.Size = new System.Drawing.Size(484, 175);
+            this.chartHistogram.TabIndex = 0;
+            this.chartHistogram.Text = "chartHistogram";
+            // 
+            // radioButtonHistogramPopulation
+            // 
+            this.radioButtonHistogramPopulation.AutoSize = true;
+            this.radioButtonHistogramPopulation.Checked = true;
+            this.radioButtonHistogramPopulation.Location = new System.Drawing.Point(508, 55);
+            this.radioButtonHistogramPopulation.Name = "radioButtonHistogramPopulation";
+            this.radioButtonHistogramPopulation.Size = new System.Drawing.Size(116, 26);
+            this.radioButtonHistogramPopulation.TabIndex = 1;
+            this.radioButtonHistogramPopulation.TabStop = true;
+            this.radioButtonHistogramPopulation.Text = "Population";
+            this.radioButtonHistogramPopulation.UseVisualStyleBackColor = true;
+            // 
+            // radioButtonHistogramSample
+            // 
+            this.radioButtonHistogramSample.AutoSize = true;
+            this.radioButtonHistogramSample.Location = new System.Drawing.Point(508, 90);
+            this.radioButtonHistogramSample.Name = "radioButtonHistogramSample";
+            this.radioButtonHistogramSample.Size = new System.Drawing.Size(91, 26);
+            this.radioButtonHistogramSample.TabIndex = 2;
+            this.radioButtonHistogramSample.Text = "Sample";
+            this.radioButtonHistogramSample.UseVisualStyleBackColor = true;
+            // 
+            // groupBoxStatisticsTable
+            // 
+            this.groupBoxStatisticsTable.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.groupBoxStatisticsTable.Controls.Add(this.dataGridViewStatistics);
+            this.groupBoxStatisticsTable.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBoxStatisticsTable.Location = new System.Drawing.Point(8, 235);
+            this.groupBoxStatisticsTable.Name = "groupBoxStatisticsTable";
+            this.groupBoxStatisticsTable.Size = new System.Drawing.Size(1023, 330);
+            this.groupBoxStatisticsTable.TabIndex = 2;
+            this.groupBoxStatisticsTable.TabStop = false;
+            this.groupBoxStatisticsTable.Text = "Statistics Table";
+            // 
+            // dataGridViewStatistics
+            // 
+            this.dataGridViewStatistics.AllowUserToAddRows = false;
+            this.dataGridViewStatistics.AllowUserToDeleteRows = false;
+            this.dataGridViewStatistics.AllowUserToResizeColumns = false;
+            this.dataGridViewStatistics.AllowUserToResizeRows = false;
+            this.dataGridViewStatistics.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.dataGridViewStatistics.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewStatistics.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colGroup,
+            this.colStatistic,
+            this.colPopulation,
+            this.colSample});
+            this.dataGridViewStatistics.Location = new System.Drawing.Point(8, 27);
+            this.dataGridViewStatistics.MultiSelect = false;
+            this.dataGridViewStatistics.Name = "dataGridViewStatistics";
+            this.dataGridViewStatistics.ReadOnly = true;
+            this.dataGridViewStatistics.RowHeadersVisible = false;
+            this.dataGridViewStatistics.RowHeadersWidth = 51;
+            this.dataGridViewStatistics.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.dataGridViewStatistics.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridViewStatistics.Size = new System.Drawing.Size(1007, 290);
+            this.dataGridViewStatistics.TabIndex = 0;
+            // 
+            // colGroup
+            // 
+            this.colGroup.HeaderText = "Group";
+            this.colGroup.MinimumWidth = 6;
+            this.colGroup.Name = "colGroup";
+            this.colGroup.ReadOnly = true;
+            this.colGroup.Width = 155;
+            // 
+            // colStatistic
+            // 
+            this.colStatistic.HeaderText = "Statistic";
+            this.colStatistic.MinimumWidth = 6;
+            this.colStatistic.Name = "colStatistic";
+            this.colStatistic.ReadOnly = true;
+            this.colStatistic.Width = 185;
+            // 
+            // colPopulation
+            // 
+            this.colPopulation.HeaderText = "Population (N=1000)";
+            this.colPopulation.MinimumWidth = 6;
+            this.colPopulation.Name = "colPopulation";
+            this.colPopulation.ReadOnly = true;
+            this.colPopulation.Width = 220;
+            // 
+            // colSample
+            // 
+            this.colSample.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSample.HeaderText = "Sample (n=50)";
+            this.colSample.MinimumWidth = 6;
+            this.colSample.Name = "colSample";
+            this.colSample.ReadOnly = true;
+            // 
+            // labelStatisticsOutput
+            // 
+            this.labelStatisticsOutput.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelStatisticsOutput.Location = new System.Drawing.Point(8, 573);
+            this.labelStatisticsOutput.Name = "labelStatisticsOutput";
+            this.labelStatisticsOutput.Size = new System.Drawing.Size(144, 22);
+            this.labelStatisticsOutput.TabIndex = 3;
+            this.labelStatisticsOutput.Text = "Output Panel";
+            // 
+            // buttonStatisticsClear
+            // 
+            this.buttonStatisticsClear.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            this.buttonStatisticsClear.FlatAppearance.BorderSize = 5;
+            this.buttonStatisticsClear.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.buttonStatisticsClear.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonStatisticsClear.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.buttonStatisticsClear.Location = new System.Drawing.Point(879, 569);
+            this.buttonStatisticsClear.Name = "buttonStatisticsClear";
+            this.buttonStatisticsClear.Size = new System.Drawing.Size(144, 39);
+            this.buttonStatisticsClear.TabIndex = 4;
+            this.buttonStatisticsClear.Text = "Clear";
+            this.buttonStatisticsClear.UseVisualStyleBackColor = false;
+            // 
+            // textBoxStatisticsOutput
+            // 
+            this.textBoxStatisticsOutput.BackColor = System.Drawing.SystemColors.Info;
+            this.textBoxStatisticsOutput.Font = new System.Drawing.Font("Consolas", 10F);
+            this.textBoxStatisticsOutput.Location = new System.Drawing.Point(8, 613);
+            this.textBoxStatisticsOutput.Multiline = true;
+            this.textBoxStatisticsOutput.Name = "textBoxStatisticsOutput";
+            this.textBoxStatisticsOutput.ReadOnly = true;
+            this.textBoxStatisticsOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.textBoxStatisticsOutput.Size = new System.Drawing.Size(1023, 161);
+            this.textBoxStatisticsOutput.TabIndex = 5;
             // 
             // Form1
             // 
@@ -731,6 +1034,16 @@
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBoxElementWise.ResumeLayout(false);
+            this.tabPageDescriptiveStatistics.ResumeLayout(false);
+            this.tabPageDescriptiveStatistics.PerformLayout();
+            this.groupBoxDataSource.ResumeLayout(false);
+            this.groupBoxDataSource.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericSampleSize)).EndInit();
+            this.groupBoxHistogram.ResumeLayout(false);
+            this.groupBoxHistogram.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartHistogram)).EndInit();
+            this.groupBoxStatisticsTable.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStatistics)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -739,7 +1052,6 @@
 
         private System.Windows.Forms.TabControl tabControlMain;
         private System.Windows.Forms.TabPage tabPageLinearAlgebra;
-        private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.Button buttonVectorExample;
         private System.Windows.Forms.Button buttonVectorClear;
         private System.Windows.Forms.Button buttonVectorDotProduct;
@@ -785,5 +1097,28 @@
         private System.Windows.Forms.RadioButton radioButtonApplyToA;
         private System.Windows.Forms.RadioButton radioButtonApplyToB;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TabPage tabPageDescriptiveStatistics;
+        private System.Windows.Forms.GroupBox groupBoxDataSource;
+        private System.Windows.Forms.Label labelColumn;
+        private System.Windows.Forms.ComboBox comboBoxColumn;
+        private System.Windows.Forms.Label labelGroup;
+        private System.Windows.Forms.ComboBox comboBoxGroup;
+        private System.Windows.Forms.Label labelSampleSize;
+        private System.Windows.Forms.NumericUpDown numericSampleSize;
+        private System.Windows.Forms.Button buttonLoadData;
+        private System.Windows.Forms.Button buttonTakeRandomSample;
+        private System.Windows.Forms.GroupBox groupBoxHistogram;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartHistogram;
+        private System.Windows.Forms.RadioButton radioButtonHistogramPopulation;
+        private System.Windows.Forms.RadioButton radioButtonHistogramSample;
+        private System.Windows.Forms.GroupBox groupBoxStatisticsTable;
+        private System.Windows.Forms.DataGridView dataGridViewStatistics;
+        private System.Windows.Forms.Label labelStatisticsOutput;
+        private System.Windows.Forms.TextBox textBoxStatisticsOutput;
+        private System.Windows.Forms.Button buttonStatisticsClear;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colGroup;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colStatistic;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPopulation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSample;
     }
 }
