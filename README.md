@@ -35,8 +35,7 @@ C#, Windows Forms, .NET Framework 4.8, the built-in Chart control for graphs, an
 - LinearAlgebra_DescriptiveStats/Data/ — CSV reading and the student record.
 - LinearAlgebra_DescriptiveStats/Statistics/ — descriptive statistics calculations.
 - LinearAlgebra_DescriptiveStats/Form1.cs — the interface and the link between buttons and calculations.
-- LinearAlgebra_DescriptiveStats/StudentsPerformance.csv — the students' data.
 - screenshots/ — screen images.
 
 ## Dataset
-The data comes from the "Students Performance in Exams" dataset on Kaggle: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams
+The data file is not included in this repository. To test the project, please add a data file named StudentsPerformance.csv next to Form1.cs and run the app normally.
