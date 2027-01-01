@@ -766,6 +766,11 @@ namespace LinearAlgebra_DescriptiveStats
             chartHistogram.ChartAreas[0].AxisX.StripLines.Clear();
             chartHistogram.Titles.Clear();
 
+            // Reset any previously fixed Y axis scale (NaN = automatic)
+            Axis axisY = chartHistogram.ChartAreas[0].AxisY;
+            axisY.Maximum  = double.NaN;
+            axisY.Interval = 0;
+
             double[] data = radioButtonHistogramPopulation.Checked
                 ? _populationStats.RawValues : _sampleStats.RawValues;
 
@@ -789,6 +794,25 @@ namespace LinearAlgebra_DescriptiveStats
                 int binIndex = Math.Min((int)(data[i] / 10.0), 9);
                 binCounts[binIndex]++;
             }
+
+            // Scale the Y axis to the tallest bar, with about 5 grid lines.
+            // The step is the smallest 1, 2 or 5 (x 10^k) giving at most 5 intervals.
+            int tallest = 0;
+            foreach (int count in binCounts)
+                tallest = Math.Max(tallest, count);
+
+            int magnitude = 1;
+            while (10 * magnitude * 5 < tallest)
+                magnitude *= 10;
+
+            int step = tallest <= 5 * magnitude     ? magnitude
+                     : tallest <= 5 * 2 * magnitude ? 2 * magnitude
+                     : tallest <= 5 * 5 * magnitude ? 5 * magnitude
+                                                    : 10 * magnitude;
+
+            axisY.Minimum  = 0;
+            axisY.Maximum  = Math.Ceiling(tallest / (double)step) * step;
+            axisY.Interval = step;
 
             // Bars series
             var histogramSeries = new Series("Scores");
